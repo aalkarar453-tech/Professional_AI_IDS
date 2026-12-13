@@ -20,6 +20,12 @@ Machine-learning intrusion detection prototype using CIC-IDS2017.
 - Binary mode maps BENIGN to 0 and every other label to 1.
 - Do not commit CIC-IDS2017 data, credentials, or trained model files to a public repository.
 
+- ## 📊 Latest Results
+* **Best Model:** XGBoost
+* **Accuracy:** 99.86%
+* **Recall:** 99.94%
+* **F1 Score:** 0.9952
+
 ## Local/Colab setup
 
 Install:
