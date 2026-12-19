@@ -1,53 +1,47 @@
-# Professional AI-IDS
+# 🚨 Professional AI-IDS
 
-Machine-learning intrusion detection prototype using CIC-IDS2017.
+**Machine-Learning Intrusion Detection System prototype using the CIC-IDS2017 dataset.**
 
-## Components
-- Data ingestion for CIC-IDS2017 CSV files
-- Numeric feature cleaning
-- Binary (BENIGN vs ATTACK) or multiclass target mode
-- Random Forest and XGBoost training
-- Confusion matrices, classification reports, and JSON metrics
-- Saved model artifacts and CSV prediction utility
+An end-to-end, modular Intrusion Detection System (IDS) built with Python, Scikit-learn, XGBoost, and Plotly. Designed to train, evaluate, predict network flow attacks, and generate an interactive security dashboard.
 
-## Important research notes
-- This is an offline dataset-based research prototype, not a production network sensor.
-- Numeric flow features are used; identifiers and timestamps are excluded.
-- A random stratified split is provided for an initial baseline. For stronger research claims,
-  add day-based or scenario-based holdout evaluation to reduce temporal/source leakage.
-- The default loader reads up to 100,000 rows per CSV file to control memory. Set
-  `AI_IDS_MAX_ROWS_PER_FILE=0` to read full files when resources permit.
-- Binary mode maps BENIGN to 0 and every other label to 1.
-- Do not commit CIC-IDS2017 data, credentials, or trained model files to a public repository.
+---
 
-- ## 📊 Latest Results
-* **Best Model:** XGBoost
-* **Accuracy:** 99.86%
-* **Recall:** 99.94%
-* **F1 Score:** 0.9952
+## 📊 Latest Results (Binary Classification: BENIGN vs ATTACK)
 
-## Local/Colab setup
+Trained on CIC-IDS2017 network flow CSVs (capped at 100,000 rows per file for memory efficiency):
 
-Install:
-```bash
-pip install -r requirements.txt
-```
+| Model | Accuracy | Precision | Recall | F1-Score |
+| :--- | :---: | :---: | :---: | :---: |
+| **Random Forest** | 0.9984 | 0.9910 | 0.9982 | 0.9946 |
+| **XGBoost (Best)** | **0.9986** | **0.9911** | **0.9994** | **0.9952** |
 
-Place CIC-IDS2017 CSV files under `data/` (or set `AI_IDS_DATA_DIR`).
+- **Best Model Selected:** `XGBoost` (based on F1-Score)
+- **Prediction Engine Test (Mixed 2,000 flows: 1,000 benign + 1,000 attacks):**
+  - Benign detected: `1000` (avg confidence `0.9997`)
+  - Attacks detected: `1000` (avg confidence `0.9999`)
 
-Train:
-```bash
-python -m src.train
-```
+---
 
-Predict:
-```bash
-python -m src.predict --input data/new_flows.csv --model models/randomforest_ids.joblib
-```
+## 🏗️ Project Structure
 
-## Colab
-Clone the repository, mount Google Drive, copy/extract the dataset to a Drive folder,
-then set `AI_IDS_DATA_DIR` to that folder and run `python -m src.train`.
-
-## GitHub
-Keep `data/`, `models/`, and generated reports out of Git. Push source code and notebooks only.
+```text
+Professional_AI_IDS/
+├── notebooks/
+│   └── AI_IDS_Training.ipynb      # Google Colab training workflow
+├── src/
+│   ├── __init__.py
+│   ├── config.py                  # Paths & environment configuration
+│   ├── data_loader.py             # CIC-IDS2017 CSV loading
+│   ├── preprocessing.py           # Cleaning & label handling
+│   ├── feature_engineering.py     # Feature alignment & transformation
+│   ├── train.py                   # Train Random Forest & XGBoost
+│   ├── evaluate.py                # Metrics, reports, confusion matrix
+│   ├── predict.py                 # Inference engine on new flow CSVs
+│   └── dashboard.py               # Interactive Security Dashboard generator
+├── models/                        # Saved models (.joblib) [ignored by git]
+├── data/                          # Raw dataset [ignored by git]
+├── reports/                       # Metrics & dashboard HTML [ignored by git]
+├── requirements.txt
+├── .gitignore
+├── README.md
+└── run_local.bat
