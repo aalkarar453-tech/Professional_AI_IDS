@@ -3,6 +3,7 @@ import argparse
 from pathlib import Path
 import joblib
 import pandas as pd
+import numpy as np
 
 def main():
     parser = argparse.ArgumentParser()
@@ -16,6 +17,8 @@ def main():
     features = artifact["feature_names"]
 
     frame = pd.read_csv(args.input, low_memory=False)
+    frame = frame.replace([np.inf, -np.inf], np.nan)
+    frame = frame.fillna(0)
     frame.columns = [str(c).strip() for c in frame.columns]
     X = frame.reindex(columns=features)
     for col in X.columns:
